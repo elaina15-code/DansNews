@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DansNews | Beranda Berita Terkini & Terpercaya</title>
+    <meta name="description" content="DansNews menyajikan berita terbaru setiap hari dari berbagai sumber terpercaya. Tetap update dengan informasi nasional dan internasional.">
+    <!-- Google Fonts + Font Awesome 6 (Free Icons) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef2f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c3cf;
+            border-radius: 12px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Modern header */
+        .header-glass {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-text {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #0f2b3d, #1e4a6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge-live {
+            background: #e11d48;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25);
+        }
+
+        /* card modern */
+        .news-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e2e8f0;
+            transition: transform 0.5s ease;
+        }
+
+        .news-card:hover .card-img {
+            transform: scale(1.02);
+        }
+
+        .card-content {
+            padding: 1.4rem 1.2rem 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 0.6rem;
+            color: #0f172a;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-desc {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #334155;
+            margin-bottom: 1.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: auto;
+            gap: 0.6rem;
+            border-top: 1px solid #edf2f7;
+            padding-top: 0.9rem;
+        }
+
+        .date-badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #5b6e8c;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .read-link {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            background: #f0f9ff;
+            padding: 6px 12px;
+            border-radius: 40px;
+        }
+
+        .read-link i {
+            font-size: 0.7rem;
+            transition: transform 0.2s;
+        }
+
+        .read-link:hover {
+            background: #e0f2fe;
+            color: #0c4a6e;
+        }
+
+        .read-link:hover i {
+            transform: translateX(4px);
+        }
+
+        /* skeleton loader */
+        .skeleton-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #eef2f8;
+            overflow: hidden;
+        }
+
+        .skeleton-img {
+            background: linear-gradient(90deg, #e9edf2 25%, #f3f6fb 50%, #e9edf2 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite;
+            height: 200px;
+            width: 100%;
+        }
+
+        .skeleton-text {
+            height: 1rem;
+            background: #eef2f8;
+            margin: 1rem 1.2rem;
+            border-radius: 12px;
+        }
+
+        .skeleton-title {
+            width: 80%;
+            height: 1.6rem;
+            margin-top: 0.8rem;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .btn-refresh {
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            border: 1px solid #cbd5e1;
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            color: #1e293b;
+        }
+
+        .btn-refresh:hover {
+            background: white;
+            border-color: #1e4a6e;
+            color: #1e4a6e;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            background: #ffffffea;
+            border-top: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        .container-custom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .container-custom {
+                padding: 0 1rem;
+            }
+            .news-title {
+                font-size: 1.1rem;
+            }
+            .logo-text {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header area -->
+    <header class="header-glass">
+        <div class="container-custom py-3 py-md-4" style="padding-top: 0.9rem; padding-bottom: 0.9rem;">
+            <div class="d-flex" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div class="flex items-center" style="display: flex; align-items: center; gap: 12px;">
+                    <div class="logo-text">
+                        <i class="fas fa-newspaper" style="color: #1e4a6e; margin-right: 6px;"></i> DansNews
+                    </div>
+                    <div class="badge-live">
+                        <i class="fas fa-circle" style="font-size: 0.55rem; margin-right: 5px;"></i> LIVE · UPDATE HARIAN
+                    </div>
+                </div>
+                <div>
+                    <button id="refreshBtn" class="btn-refresh" style="cursor: pointer;">
+                        <i class="fas fa-arrows-rotate" style="margin-right: 8px;"></i> Segarkan Berita
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero simple -->
+    <section style="background: linear-gradient(120deg, #f1f5f9 0%, #ffffff 100%); padding: 2rem 0 1.5rem 0; border-bottom: 1px solid #eef2ff;">
+        <div class="container-custom">
+            <div style="max-width: 680px;">
+                <h1 style="font-size: 1.8rem; font-weight: 800; letter-spacing: -0.3px; background: linear-gradient(to right, #1e3a5f, #2c5a7a); -webkit-background-clip: text; background-clip: text; color: transparent;">Berita Terkini, Setiap Hari.</h1>
+                <p style="color: #334155; margin-top: 8px; font-weight: 400;">Sumber tepercaya langsung dari CNN Indonesia · update otomatis harian, kapanpun anda buka.</p>
+                <div id="lastUpdateInfo" style="margin-top: 12px; font-size: 0.75rem; color: #5b6e8c; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <span><i class="far fa-clock"></i> <span id="lastUpdateTime">--:--</span></span>
+                    <span><i class="fas fa-database"></i> Sumber: RSS CNN Indonesia</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News grid section -->
+    <main class="container-custom" style="padding-top: 2.5rem; padding-bottom: 3rem;">
+        <div id="newsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.8rem;">
+            <!-- skeleton loaders will be inserted here dynamically -->
+        </div>
+        <div id="errorMessage" style="display: none; text-align: center; background: #fee2e2; border-radius: 32px; padding: 2.5rem 1rem; margin-top: 1.5rem;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #b91c1c; margin-bottom: 1rem;"></i>
+            <p style="font-weight: 500; color: #991b1b;">Gagal memuat berita. Periksa koneksi atau coba segarkan halaman.</p>
+            <button id="errorRetryBtn" style="margin-top: 1rem; background: white; border: 1px solid #cbd5e1; border-radius: 40px; padding: 0.5rem 1.2rem; font-weight: 600; cursor: pointer;">Coba Lagi</button>
+        </div>
+    </main>
+
+    <!-- Footer modern -->
+    <footer>
+        <div class="container-custom" style="padding: 2rem 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+            <div>
+                <span style="font-weight: 700; font-size: 1.1rem;">DansNews</span>
+                <p style="font-size: 0.75rem; margin-top: 5px;">© 2026 | Berita terbaru setiap hari untuk Indonesia</p>
+            </div>
+            <div style="font-size: 0.75rem; display: flex; gap: 1.5rem;">
+                <span><i class="fas fa-rss"></i> Real-time RSS feed</span>
+                <span><i class="fas fa-sync-alt"></i> Otomatis update</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Konfigurasi RSS - CNN Indonesia terbaru (sumber terpercaya, update setiap hari)
+        const RSS_URL = 'https://www.cnnindonesia.com/rss/terbaru.xml';
+        const PROXY_API = 'https://api.rss2json.com/v1/api.json?rss_url=';
+
+        // DOM elements
+        const newsGrid = document.getElementById('newsGrid');
+        const errorDiv = document.getElementById('errorMessage');
+        const lastUpdateSpan = document.getElementById('lastUpdateTime');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const errorRetryBtn = document.getElementById('errorRetryBtn');
+
+        // State
+        let isLoading = false;
+
+        // helper: format tanggal Indonesia
+        function formatDate(dateString) {
+            if (!dateString) return 'Baru saja';
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return 'Tanggal tidak valid';
+                const options = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+                return date.toLocaleDateString('id-ID', options);
+            } catch (e) {
+                return dateString.substring(0, 16);
+            }
+        }
+
+        // Ekstrak gambar dari item (thumbnail, enclosure, atau cari di description/content)
+        function extractImageFromItem(item) {
+            // 1. prioritas: thumbnail langsung dari rss2json (jika ada)
+            if (item.thumbnail && item.thumbnail.startsWith('http')) {
+                return item.thumbnail;
+            }
+            // 2. enclosure (media)
+            if (item.enclosure && item.enclosure.link) {
+                return item.enclosure.link;
+            }
+            // 3. cari tag img di dalam description atau content
+            const contentSource = item.description || item.content || '';
+            const imgRegex = /<img[^>]+src="(https?:\/\/[^">]+)"/i;
+            const match = contentSource.match(imgRegex);
+            if (match && match[1]) {
+                return match[1];
+            }
+            // 4. fallback image berita default yang modern (unsplash style)
+            return 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=600&auto=format'; // visual news default
+        }
+
+        // bersihkan deskripsi dari tag HTML dan potong
+        function cleanDescription(htmlString, maxLength = 120) {
+            if (!htmlString) return 'Klik untuk membaca informasi lebih lanjut.';
+            // hilangkan tag html
+            let text = htmlString.replace(/<[^>]*>/g, '');
+            text = text.replace(/&nbsp;/g, ' ').replace(/&#[0-9]+;/g, ' ').trim();
+            if (text.length === 0) return 'Berita terbaru dan terhangat hari ini.';
+            if (text.length > maxLength) {
+                return text.substring(0, maxLength).trim() + '…';
+            }
+            return text;
+        }
+
+        // Render skeleton loading
+        function renderSkeletons(count = 6) {
+            newsGrid.innerHTML = '';
+            errorDiv.style.display = 'none';
+            for (let i = 0; i < count; i++) {
+                const skeleton = document.createElement('div');
+                skeleton.className = 'skeleton-card';
+                skeleton.innerHTML = `
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-text skeleton-title" style="width: 85%;"></div>
+                    <div class="skeleton-text" style="width: 95%;"></div>
+                    <div class="skeleton-text" style="width: 60%; margin-bottom: 1.2rem;"></div>
+                    <div style="display: flex; justify-content: space-between; padding: 0 1.2rem 1.2rem 1.2rem;">
+                        <div class="skeleton-text" style="width: 40%; height: 0.8rem;"></div>
+                        <div class="skeleton-text" style="width: 30%; height: 0.8rem;"></div>
+                    </div>
+                `;
+                newsGrid.appendChild(skeleton);
+            }
+        }
+
+        // fungsi utama fetch dan render berita
+        async function fetchNews() {
+            if (isLoading) return;
+            isLoading = true;
+            renderSkeletons(8);
+            try {
+                const encodedUrl = encodeURIComponent(RSS_URL);
+                const response = await fetch(`${PROXY_API}${encodedUrl}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                if (!data || !data.items || data.items.length === 0) {
+                    throw new Error('Tidak ada artikel ditemukan.');
+                }
+
+                // batasi maksimal 12 artikel terbaru
+                const articles = data.items.slice(0, 14);
+                // render card
+                renderNewsCards(articles);
+
+                // update last update time
+                const now = new Date();
+                const updateString = `${now.toLocaleDateString('id-ID')}, ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`;
+                lastUpdateSpan.innerText = updateString;
+                errorDiv.style.display = 'none';
+            } catch (error) {
+                console.error('Fetch news error:', error);
+                newsGrid.innerHTML = '';
+                errorDiv.style.display = 'block';
+                // attach retry event jika tombol error muncul
+                if (errorRetryBtn) {
+                    errorRetryBtn.onclick = () => { fetchNews(); };
+                }
+            } finally {
+                isLoading = false;
+            }
+        }
+
+        // render data ke grid
+        function renderNewsCards(articles) {
+            newsGrid.innerHTML = '';
+            if (!articles.length) {
+                newsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem;">Tidak ada berita saat ini. Coba refresh.</div>';
+                return;
+            }
+
+            articles.forEach(item => {
+                // ambil judul
+                const title = item.title ? item.title.replace(/<\/?[^>]+(>|$)/g, "") : "Berita Terkini";
+                // deskripsi bersih
+                const rawDesc = item.description || item.content || '';
+                const description = cleanDescription(rawDesc, 110);
+                // tanggal
+                const pubDate = item.pubDate ? item.pubDate : null;
+                const formattedDate = formatDate(pubDate);
+                // link asli
+                const link = item.link || '#';
+                // gambar
+                const imageUrl = extractImageFromItem(item);
+                
+                // buat card
+                const card = document.createElement('article');
+                card.className = 'news-card';
+                card.innerHTML = `
+                    <div style="overflow: hidden;">
+                        <img class="card-img" src="${imageUrl}" alt="${title.substring(0, 50)}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=600&auto=format';">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="news-title">${escapeHtml(title)}</h3>
+                        <p class="news-desc">${escapeHtml(description)}</p>
+                        <div class="meta-info">
+                            <span class="date-badge"><i class="far fa-calendar-alt"></i> ${formattedDate}</span>
+                            <a href="${link}" class="read-link" target="_blank" rel="noopener noreferrer">Baca selengkapnya <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                `;
+                newsGrid.appendChild(card);
+            });
+        }
+
+        // helper sederhana untuk menghindari XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+                return c;
+            });
+        }
+
+        // inisialisasi dengan timer/auto-update setiap 1 jam (3600000 ms) dan manual refresh
+        let autoInterval;
+        function startAutoRefresh() {
+            if (autoInterval) clearInterval(autoInterval);
+            autoInterval = setInterval(() => {
+                if (!isLoading) {
+                    fetchNews();
+                }
+            }, 60 * 60 * 1000); // setiap 1 jam update
+        }
+
+        // load pertama kali
+        function init() {
+            fetchNews();
+            startAutoRefresh();
+            // Tombol refresh manual
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (!isLoading) {
+                        fetchNews();
+                    } else {
+                        // beri feedback minimal
+                        refreshBtn.style.opacity = '0.7';
+                        setTimeout(() => { refreshBtn.style.opacity = '1'; }, 500);
+                    }
+                });
+            }
+        }
+
+        // jalankan setelah DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
